@@ -39,7 +39,8 @@ def page_loader(url: str):
         
         last_count = 0
         no_change_count = 0
-        
+        playlist_name = page.locator('h1[data-encore-id="text"]').first.inner_text()
+       
         while no_change_count < 10:
             page.mouse.wheel(0, 5000)
             page.wait_for_timeout(1500)
@@ -57,7 +58,7 @@ def page_loader(url: str):
 
     final_tracks = list(dict.fromkeys(tracks))
     print(f"[Scraper] Concluído! Total de músicas únicas: {len(final_tracks)}")
-    return final_tracks
+    return playlist_name, final_tracks
 
 
 

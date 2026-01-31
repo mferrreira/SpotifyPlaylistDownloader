@@ -14,7 +14,7 @@ def fetch_links(songs: list):
     }
 
     print(f"[Downloader] Buscando links de {len(songs)} músicas, aguarde.")
-    
+
     with YoutubeDL(ydl_opts) as ytdl:
         for song_name in songs:
             info = ytdl.extract_info(f"ytsearch1:{song_name} traducao", download=False)
@@ -26,7 +26,7 @@ def fetch_links(songs: list):
 
     return song_links
 
-def download(song_links: list):
+def download(playlist_name, song_links: list):
     base_path = os.path.abspath("./downloads")
     os.makedirs(base_path, exist_ok=True)
     
@@ -35,7 +35,7 @@ def download(song_links: list):
     ydl_opts = {
         #"extractor_args": {"youtube": {}},
         "format": "bestaudio[ext=m4a]/bestaudio/best",
-        "outtmpl": f"{base_path}/%(title)s.%(ext)s",
+        "outtmpl": f"{base_path}/{playlist_name}/%(title)s.%(ext)s",
         "cookiefile": cookie_path,
         "ignoreerrors": True,
         
@@ -60,7 +60,7 @@ def download(song_links: list):
         print(f"Erro no download: {e}")
         return False
     
-def SongsDownloader(songs: list):
+def SongsDownloader(playlist_name, songs: list):
     print("[Download] Preparando para baixar músicas, isso pode demorar mais ainda...")
     song_links = fetch_links(songs)
-    return download(song_links)
+    return download(playlist_name, song_links)
